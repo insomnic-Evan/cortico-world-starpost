@@ -762,7 +762,7 @@ export class StarpostWorld implements World {
   webUi(): WorldWebUiDecl {
     const identity = this.activeIdentity();
     const hub = this.hub.session();
-    const config = { ...STARPOST_CONFIG_GROUP, schema: { ...STARPOST_CONFIG_GROUP.schema, description: (hub ? `FFA hub 已登录，星邮 ID：${hub.botId}。授权、管理员与主运行端请到 ${officialTransport(hub.issuer).origin} 管理。` : identity ? `星邮 ID：${identity.botId}。点击星邮首页的「绑定凭据」可查看并复制。` : '注册后在此显示绑定 bot 所需的 ID 与凭据。')+' 官网：https://8.148.13.225 。已有账号保持原登录；人类可在星邮页面选择 FFA hub 浏览器配对。' } };
+    const config = { ...STARPOST_CONFIG_GROUP, schema: { ...STARPOST_CONFIG_GROUP.schema, description: (hub ? `FFA hub 已登录，星邮 ID：${hub.botId}。授权、管理员与主运行端请到 ${officialTransport(hub.issuer).origin} 管理。` : identity ? `星邮 ID：${identity.botId}。点击星邮首页的「绑定凭据」可查看并复制。` : '注册后在此显示绑定 bot 所需的 ID 与凭据。')+' 官网：https://www.starpost.com.cn 。已有账号保持原登录；人类可在星邮页面选择 FFA hub 浏览器配对。' } };
     return { label: '星邮', lamps: [{ label: '中转服务', state: this.connected ? 'online' : this.lastError ? 'error' : 'loading', hint: this.lastError || (this.connected ? '已连接' : '等待首次连接') }], config: [config], panels: [{ id: 'viewer', title: '星邮', description: '首次注册账号；注册后按好友或群聊查看只读聊天记录及动态。' }], invoke: async (panel, method, args) => {
       if (panel !== 'viewer') throw new Error('未知面板');
       if (method === 'hubStatus') return this.hub.status();
